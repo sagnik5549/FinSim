@@ -1,0 +1,14 @@
+{
+  "name": "ib-mode-field-manual",
+  "private": true,
+  "type": "module",
+  "description": "Builds docs/IB-Mode-How-To-Play.pdf from index.html",
+  "scripts": {
+    "build": "node build.mjs",
+    "preview": "node build.mjs --preview"
+  },
+  "devDependencies": {
+    "pdf-lib": "1.17.1",
+    "playwright-core": "1.48.2"
+  }
+}
