@@ -1,0 +1,581 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>IB Mode Field Manual</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="manual.css" />
+<!--
+  Source for the pages of docs/IB-Mode-How-To-Play.pdf that changed in Edition 3.
+  Each <section> replaces the PDF page named in data-replace (1-based); every other
+  page of the PDF is kept as it is. Build with: node build.mjs (see README.md).
+-->
+</head>
+<body>
+
+<!-- ============================================================ 1 · COVER -->
+<section class="page" data-replace="1" style="padding-top:56px; background:
+  radial-gradient(520px 420px at 92% 6%, rgba(233,185,73,.16), transparent 70%),
+  radial-gradient(600px 500px at 0% 100%, rgba(91,140,255,.12), transparent 65%), var(--bg);">
+  <div style="display:flex; align-items:center; gap:12px;">
+    <div style="width:34px;height:34px;border-radius:8px;background:#6d5ef5;display:grid;place-items:center;">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17l5-6 4 3 7-9"/></svg>
+    </div>
+    <div>
+      <div style="font:700 11px var(--mono); color:var(--txt); letter-spacing:.06em;">IB MODE</div>
+      <div style="font:500 8.5px var(--mono); color:var(--mute); letter-spacing:.12em;">Apex Capital · Investment Management Division</div>
+    </div>
+  </div>
+  <div class="label gold" style="margin-top:118px; font-size:9.5px; letter-spacing:.34em;">The field manual · Level 1 edition</div>
+  <div style="font:700 60px/1.06 var(--display); color:var(--txt); margin-top:16px; letter-spacing:-.02em;">
+    You have 90 days<br/>to turn <span class="gold">₹100 Cr</span><br/>into ₹112 Cr.
+  </div>
+  <p style="font-size:15.5px; line-height:1.55; color:var(--dim); max-width:470px; margin-top:22px;">
+    The complete guide to Investment Banker Mode: how to read a market that never stops,
+    place real orders, manage risk, and survive the board.
+  </p>
+  <svg viewBox="0 0 794 260" width="794" height="260" style="position:absolute; left:0; top:600px;">
+    <defs>
+      <linearGradient id="ln" x1="0" x2="1"><stop offset="0" stop-color="#5b8cff"/><stop offset=".55" stop-color="#b48ad8"/><stop offset="1" stop-color="#e9b949"/></linearGradient>
+      <linearGradient id="ar" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="rgba(233,185,73,.22)"/><stop offset="1" stop-color="rgba(233,185,73,0)"/></linearGradient>
+    </defs>
+    <line x1="0" y1="62" x2="794" y2="62" stroke="#e9b949" stroke-opacity=".5" stroke-dasharray="4 4"/>
+    <line x1="0" y1="135" x2="794" y2="135" stroke="#fff" stroke-opacity=".06"/>
+    <line x1="0" y1="200" x2="794" y2="200" stroke="#fff" stroke-opacity=".06"/>
+    <text x="786" y="54" text-anchor="end" fill="#e9b949" font-family="JetBrains Mono" font-size="10">TARGET ₹112 Cr</text>
+    <path d="M0 218 L40 212 L70 222 L100 205 L130 210 L160 194 L190 200 L220 182 L250 190 L280 176 L310 182 L340 158 L370 168 L400 150 L430 160 L455 172 L480 148 L510 138 L540 124 L570 132 L600 112 L630 118 L660 100 L690 106 L720 86 L750 92 L775 72 L794 66 L794 260 L0 260 Z" fill="url(#ar)"/>
+    <path d="M0 218 L40 212 L70 222 L100 205 L130 210 L160 194 L190 200 L220 182 L250 190 L280 176 L310 182 L340 158 L370 168 L400 150 L430 160 L455 172 L480 148 L510 138 L540 124 L570 132 L600 112 L630 118 L660 100 L690 106 L720 86 L750 92 L775 72 L794 66" fill="none" stroke="url(#ln)" stroke-width="2.2"/>
+    <circle cx="790" cy="66" r="4" fill="#e9b949"/>
+  </svg>
+  <div class="card" style="position:absolute; left:56px; right:56px; top:940px; display:grid; grid-template-columns:repeat(5,1fr); padding:0;">
+    <div style="padding:13px 14px; border-right:1px solid var(--line);"><div class="label">Role</div><div class="mono" style="color:var(--txt); font-size:12px; margin-top:5px;">Head of<br/>Investments</div></div>
+    <div style="padding:13px 14px; border-right:1px solid var(--line);"><div class="label">Starting capital</div><div class="mono" style="color:var(--txt); font-size:13px; margin-top:5px;">₹100 Cr</div></div>
+    <div style="padding:13px 14px; border-right:1px solid var(--line);"><div class="label">Quarterly target</div><div class="mono gold" style="font-size:13px; margin-top:5px;">₹112 Cr</div></div>
+    <div style="padding:13px 14px; border-right:1px solid var(--line);"><div class="label">Max drawdown</div><div class="mono down" style="font-size:13px; margin-top:5px;">10%</div></div>
+    <div style="padding:13px 14px;"><div class="label">Market</div><div class="mono blue" style="font-size:13px; margin-top:5px;">LIVE</div></div>
+  </div>
+  <div style="position:absolute; left:56px; right:56px; bottom:34px; display:flex; justify-content:space-between; gap:30px; border-top:1px solid var(--line); padding-top:12px; font:500 8px var(--mono); letter-spacing:.2em; color:var(--mute);">
+    <span>A SIMULATION GAME · ALL COMPANIES, PRICES, PEOPLE &amp; EVENTS ARE FICTIONAL · NOT FINANCIAL ADVICE</span>
+    <span style="white-space:nowrap;">EDITION 3 · NOV 2026</span>
+  </div>
+</section>
+
+<!-- ============================================================ 2 · CONTENTS -->
+<section class="page" data-replace="2">
+  <div class="run"><span><span class="n">IB MODE</span> · FIELD MANUAL</span><span>CONTENTS</span></div>
+  <div class="label gold" style="margin-top:22px; font-size:9.5px; letter-spacing:.32em;">Inside this manual</div>
+  <h1 style="margin-top:8px;">Contents</h1>
+  <div style="display:grid; grid-template-columns: 1.32fr 1fr; gap:26px; margin-top:6px;">
+    <div id="toc"></div>
+    <div>
+      <div class="card bar-top">
+        <div class="label">At a glance</div>
+        <h2 style="margin-top:6px;">The game in five sentences</h2>
+        <p>You run a ₹100 Cr equity fund at a fictional firm, Apex Capital.</p>
+        <p>The market runs in real time while you play, and you choose when to speed it up or skip ahead.</p>
+        <p>Research gives you a noisy view of each company's hidden fair value.</p>
+        <p>Four risk limits watch your book, and a team of nine reacts to your choices.</p>
+        <p>After 90 days the board judges return, risk conduct, reputation, alpha and decision quality.</p>
+      </div>
+      <div class="card mt16">
+        <div class="label">Symbols used</div>
+        <table class="t mt8" style="margin-left:-12px; width:calc(100% + 24px);">
+          <tr><td class="m">₹1 L</td><td>one lakh = ₹1,00,000</td></tr>
+          <tr><td class="m">₹1 Cr</td><td>one crore = ₹1,00,00,000 (100 lakh)</td></tr>
+          <tr><td class="m">NAV</td><td>net asset value: cash + holdings</td></tr>
+          <tr><td class="m">DD</td><td>drawdown: fall from peak NAV</td></tr>
+          <tr><td class="m">LTP</td><td>last traded price</td></tr>
+          <tr><td class="m">GTC</td><td>good till cancelled</td></tr>
+        </table>
+      </div>
+      <img class="shot mt16" src="assets/markets.jpg" alt="" />
+      <div class="cap"><b>The Markets page:</b> all 20 listed stocks with live prices.</div>
+    </div>
+  </div>
+  <div class="foot"><span>IB MODE FIELD MANUAL</span><span class="pg">02</span></div>
+  <script>
+    const toc = [
+      ['01', 'The mandate & the game loop', 'What you\'re asked to do and how the live market works', '03'],
+      ['02', 'Your terminal', 'The trading layout, pinned and explained', '04'],
+      ['03', 'Time is money', 'The live clock, speeds and the skip menu', '05'],
+      ['04', 'Placing a trade', 'Order types, the order pad, charts and costs', '06'],
+      ['05', 'Research', 'Quick looks, deep dives, accuracy and theses', '07'],
+      ['06', 'Risk & compliance', 'Four hard lines and how to answer the risk desk', '08'],
+      ['07', 'News, events & regimes', 'Story chains, the calendar and the hidden cycle', '09'],
+      ['08', 'Block deals', 'Discounts with a deadline and the informed seller', '10'],
+      ['09', 'Weekends & leave', 'The market never waits for you', '11'],
+      ['10', 'The people around you', 'Nine characters whose skills change the numbers', '12'],
+      ['11', 'The quarterly review', 'The board room, five outcomes, the warning ladder', '13'],
+      ['12', 'How you\'re scored', 'Formulas, requirements and a worked example', '14'],
+      ['13', 'The career ladder', 'Seven levels from Head of Investments to CEO', '15'],
+      ['14', 'Playbook', 'What the bot tests say actually works', '16'],
+      ['15', 'Your first week', 'A day-by-day opening plan', '17'],
+      ['A–D', 'Appendices', 'Listed universe · sectors & regimes · quick reference · glossary', '18'],
+    ]
+    document.getElementById('toc').innerHTML = toc.map(([n, t, d, p]) => `
+      <div style="display:grid;grid-template-columns:42px 1fr 24px;padding:10px 0 9px;border-bottom:1px solid var(--line);">
+        <span class="mono gold" style="font-size:10px;padding-top:2px;">${n}</span>
+        <span><span style="font:600 13.5px var(--display);color:var(--txt);">${t}</span><br/><span style="font-size:10px;color:var(--mute);">${d}</span></span>
+        <span class="mono" style="font-size:10px;color:var(--mute);text-align:right;padding-top:2px;">${p}</span>
+      </div>`).join('')
+  </script>
+</section>
+
+<!-- ============================================================ 3 · MANDATE -->
+<section class="page" data-replace="3">
+  <div class="run"><span><span class="n">01</span> · THE MANDATE</span><span>IB MODE FIELD MANUAL</span></div>
+  <div class="wm">01</div>
+  <div class="kicker"><div class="num">01</div><span>The mandate &amp; the game loop</span></div>
+  <h1>Read, decide, act,<br/><em>live with it.</em></h1>
+  <p class="lede">The market runs on its own while the game is open, one game minute at a time. You decide what to
+    buy, what to research and when to skip ahead. Every minute, the simulation decides what happens next.</p>
+
+  <div class="card mt20" style="display:grid; grid-template-columns:repeat(4,1fr); padding:0;">
+    <div style="padding:14px 14px; border-right:1px solid var(--line);"><div class="label blue">Read</div><h3 class="mt8">Scan the tape</h3><p style="font-size:10px;">Prices, the benchmark, news, the calendar and your inbox. Reading is free, but the clock keeps running.</p></div>
+    <div style="padding:14px 14px; border-right:1px solid var(--line);"><div class="label gold">Decide</div><h3 class="mt8">Trade or research</h3><p style="font-size:10px;">Place a market, limit or stop order, take a block deal, or send the analysts to dig.</p></div>
+    <div style="padding:14px 14px; border-right:1px solid var(--line);"><div class="label purple">Time</div><h3 class="mt8">Let it run, or skip</h3><p style="font-size:10px;">Watch at 1×, 2× or 4×, or skip to the next hour, the close or the next trading day.</p></div>
+    <div style="padding:14px 14px;"><div class="label red">Consequences</div><h3 class="mt8">Face the result</h3><p style="font-size:10px;">Every minute is simulated: orders fill, events land, risk is checked, the CEO notices.</p></div>
+  </div>
+
+  <div style="display:grid; grid-template-columns: 1fr 1.25fr; gap:26px; margin-top:24px;">
+    <div>
+      <h2>Your letter of appointment</h2>
+      <p style="font-size:11.5px;">You start as <b>Head of Investments</b> with ₹100 Cr in cash and a 90-day quarter. The board
+        wants <b class="gold">+12%</b>, which means <b>₹112 Cr</b> by day 90, without the portfolio falling more than
+        <b class="down">10%</b> from its peak.</p>
+      <p style="font-size:11.5px;">Hitting the number is not enough to be promoted. The board also scores how you got there:
+        risk conduct, reputation, how you did against the benchmark, and whether your written theses were right.</p>
+      <div class="callout mt16">
+        <div class="label gold">Pace check</div>
+        <p style="font-size:10.5px;">+12% over 90 calendar days is about 64 trading sessions, or roughly <b>+0.18% per session</b>
+          compounded. The CEO checks your pace around days 30, 60 and 85.</p>
+      </div>
+    </div>
+    <div>
+      <img class="shot" src="assets/mandate.jpg" alt="" />
+      <div class="cap"><b>The mandate screen.</b> Press START CAREER to open the terminal. The market starts moving
+        straight away, and your career autosaves after every action and every minute the market moves.</div>
+    </div>
+  </div>
+
+  <div class="grid g4 mt24">
+    <div class="card stat"><div class="label">Starting capital</div><div class="v">₹100 Cr</div><p>all cash on day 1</p></div>
+    <div class="card stat"><div class="label">Target</div><div class="v gold">+12%</div><p>₹112 Cr by day 90</p></div>
+    <div class="card stat"><div class="label">Drawdown limit</div><div class="v down">10%</div><p>20% ends your career</p></div>
+    <div class="card stat"><div class="label">Starting reputation</div><div class="v blue">60</div><p>scale 0–100; 55 needed to promote</p></div>
+  </div>
+  <div class="foot"><span>THE MANDATE &amp; THE GAME LOOP</span><span class="pg">03</span></div>
+</section>
+
+<!-- ============================================================ 4 · TERMINAL -->
+<section class="page" data-replace="4">
+  <div class="run"><span><span class="n">02</span> · ORIENTATION</span><span>IB MODE FIELD MANUAL</span></div>
+  <div class="wm">02</div>
+  <div class="kicker"><div class="num">02</div><span>Orientation</span></div>
+  <h1>Your terminal</h1>
+  <p class="lede">A trading-platform layout: navigation and the clock on top, your watchlist on the left, the market
+    in the middle. The numbered pins match the list below.</p>
+  <div class="pins mt16">
+    <img class="shot" src="assets/dash.jpg" alt="" />
+    <div class="pin" style="left:14.5%; top:3%;">1</div>
+    <div class="pin" style="left:61.5%; top:3%;">2</div>
+    <div class="pin" style="left:88.2%; top:3%;">3</div>
+    <div class="pin" style="left:93.6%; top:6.4%;">4</div>
+    <div class="pin" style="left:23.4%; top:13.6%;">5</div>
+    <div class="pin" style="left:12%; top:27.4%;">6</div>
+    <div class="pin" style="left:66%; top:9.8%;">7</div>
+    <div class="pin" style="left:88%; top:9.8%;">8</div>
+    <div class="pin" style="left:88%; top:43.6%;">9</div>
+    <div class="pin" style="left:52%; top:60.6%;">10</div>
+    <div class="pin" style="left:92%; top:60.6%;">11</div>
+    <div class="pin" style="left:46%; top:98.2%;">12</div>
+  </div>
+  <div class="legend mt20">
+    <div class="it"><div class="pin">1</div><div><h3>Navigation</h3><p>Ten pages: Dashboard, Markets, Chart, Orders, Portfolio, Research, News, Team, Career, Performance. Badges count open orders and unread messages.</p></div></div>
+    <div class="it"><div class="pin">2</div><div><h3>Market clock &amp; speed</h3><p>Game time and date, Open or Closed, time to the close or the next open, and the 1× · 2× · 4× speed switch.</p></div></div>
+    <div class="it"><div class="pin">3</div><div><h3>Skip menu</h3><p>Skip to the next hour, the close or the next trading day, jump a week, or take leave. See chapter 03.</p></div></div>
+    <div class="it"><div class="pin">4</div><div><h3>Bell, saves, settings</h3><p>The bell collects fills, alerts and finished research. Then named saves, and settings (theme, account, restart).</p></div></div>
+    <div class="it"><div class="pin">5</div><div><h3>Indices</h3><p>BHARAT 50, DALAL 30, BHARAT BANK and BHARAT VOL, live.</p></div></div>
+    <div class="it"><div class="pin">6</div><div><h3>Watchlist</h3><p>All 20 stocks. A gold dot means you hold it, a bell means an alert is set. Hover a row for Buy, Sell and large-chart buttons.</p></div></div>
+    <div class="it"><div class="pin">7</div><div><h3>Chart</h3><p>1m to 1D, chart type, indicators, and the Buy at / Sell at / Alert tools. Your average cost and orders are drawn as lines. The arrow opens the large chart.</p></div></div>
+    <div class="it"><div class="pin">8</div><div><h3>Portfolio</h3><p>Value, progress ring to target, today's and realised P&amp;L, cash, invested %, drawdown against the 10% limit, risk badge.</p></div></div>
+    <div class="it"><div class="pin">9</div><div><h3>Coming up</h3><p>Research in progress, live block deals with a countdown, and the next scheduled events with consensus vs. your economist.</p></div></div>
+    <div class="it"><div class="pin">10</div><div><h3>Positions &amp; open orders</h3><p>Quantity, price, value, weight, today's move and P&amp;L for each holding; a second tab lists working orders.</p></div></div>
+    <div class="it"><div class="pin">11</div><div><h3>News, calendar, messages</h3><p>Headlines tagged COMPANY, MACRO or MARKET, the event calendar, and messages from your team.</p></div></div>
+    <div class="it"><div class="pin">12</div><div><h3>Status bar</h3><p>Live indicator, day X of 90, quarter, speed, and your portfolio, P&amp;L, cash, drawdown, risk and target at a glance.</p></div></div>
+  </div>
+  <div class="foot"><span>YOUR TERMINAL</span><span class="pg">04</span></div>
+</section>
+
+<!-- ============================================================ 5 · TIME -->
+<section class="page" data-replace="5">
+  <div class="run"><span><span class="n">03</span> · THE SCARCEST RESOURCE</span><span>IB MODE FIELD MANUAL</span></div>
+  <div class="wm">03</div>
+  <div class="kicker"><div class="num">03</div><span>The scarcest resource</span></div>
+  <h1>Time is money, <em>literally.</em></h1>
+  <p class="lede">The market is open 09:00–17:00, Monday to Friday, and it runs in real time while the game is open.
+    Skipping never skips the simulation: every minute you jump over is played out in full.</p>
+
+  <div style="display:grid; grid-template-columns: 1fr 1fr; gap:14px; margin-top:18px;">
+    <div class="card">
+      <div class="label">The live clock</div>
+      <table class="t tight mt8" style="margin-left:-12px; width:calc(100% + 24px);">
+        <tr><th>Speed</th><th>One game minute</th><th>One session</th></tr>
+        <tr><td class="m">1×</td><td class="m">15 s</td><td class="m">2 h</td></tr>
+        <tr><td class="m">2×</td><td class="m">7.5 s</td><td class="m">1 h</td></tr>
+        <tr><td class="m">4×</td><td class="m">3.75 s</td><td class="m">30 min</td></tr>
+      </table>
+      <p class="mt8" style="font-size:10px;">After the 17:00 close the market stays shut for a short pause, then the next session
+        opens. If nobody is at the desk for more than 90 seconds (tab closed, laptop asleep), the market waits where
+        it was instead of fast-forwarding.</p>
+    </div>
+    <div>
+      <img class="shot" src="assets/timemenu.jpg" alt="" />
+      <div class="cap"><b>The clock, speed switch and skip menu</b> in the top bar.</div>
+    </div>
+  </div>
+
+  <div class="card mt12" style="padding:12px 16px 14px;">
+    <div class="label">A typical session · the market moves the whole time</div>
+    <svg viewBox="0 0 660 92" width="100%" height="92" style="margin-top:6px;">
+      <g font-family="Inter" font-size="9.5" fill="#a1aabd" text-anchor="middle">
+        <circle cx="44" cy="12" r="4.5" fill="#2fcf7a"/><text x="44" y="28" fill="#e9edf5" font-weight="600">09:00 open</text><text x="44" y="40">overnight gaps</text>
+        <circle cx="162" cy="12" r="4.5" fill="#a78bfa"/><text x="162" y="28" fill="#e9edf5" font-weight="600">11:00</text><text x="162" y="40">CPI release</text>
+        <circle cx="330" cy="12" r="4.5" fill="#5b8cff"/><text x="330" y="28" fill="#e9edf5" font-weight="600">13:00</text><text x="330" y="40">your limit fills</text>
+        <circle cx="472" cy="12" r="4.5" fill="#e9b949"/><text x="472" y="28" fill="#e9edf5" font-weight="600">15:00</text><text x="472" y="40">CEO check-in</text>
+        <circle cx="616" cy="12" r="4.5" fill="#f0585e"/><text x="616" y="28" fill="#e9edf5" font-weight="600">17:00 close</text><text x="616" y="40">daily report</text>
+      </g>
+      <line x1="44" y1="52" x2="616" y2="52" stroke="#2a3550"/>
+      <rect x="260" y="58" width="212" height="13" rx="3" fill="rgba(233,185,73,.14)" stroke="#e9b949" stroke-opacity=".6"/>
+      <text x="366" y="68" font-family="JetBrains Mono" font-size="8" fill="#e9b949" text-anchor="middle">BLOCK DEAL 12:00 → EXPIRES 15:00</text>
+      <rect x="260" y="76" width="212" height="13" rx="3" fill="rgba(91,140,255,.14)" stroke="#5b8cff" stroke-opacity=".6"/>
+      <text x="366" y="86" font-family="JetBrains Mono" font-size="8" fill="#5b8cff" text-anchor="middle">DEEP DIVE 12:00 → READY 15:00</text>
+    </svg>
+  </div>
+
+  <div class="card tcard mt12">
+    <table class="t tight">
+      <tr><th style="width:150px;">Control</th><th style="width:104px;">Time cost</th><th>What happens</th></tr>
+      <tr><td class="k"><span class="up">MARKET</span> BUY / <span class="down">SELL</span></td><td class="m">instant</td><td>Fills at the live price plus market impact and fees. Only while the market is open.</td></tr>
+      <tr><td class="k">LIMIT · SL · SL-M</td><td class="m">rests</td><td>Checked against every minute's high and low until it fills, expires or you cancel it. Can be placed while the market is shut.</td></tr>
+      <tr><td class="k">RESEARCH</td><td class="m">1 h · 3 h</td><td>Runs in the background: the market keeps moving and the report arrives when the analysts finish. Must finish by 17:00.</td></tr>
+      <tr><td class="k">NEXT HOUR</td><td class="m">+1 h</td><td>Skips one market hour. Only while the market is open.</td></tr>
+      <tr><td class="k">TO THE CLOSE</td><td class="m">→ 17:00</td><td>Plays out the rest of the session, then shows the daily report.</td></tr>
+      <tr><td class="k">NEXT TRADING DAY</td><td class="m">→ 09:00</td><td>Finishes today, simulates the night and any weekend, and opens the next session.</td></tr>
+      <tr><td class="k">NEXT WEEK</td><td class="m">→ Mon 09:00</td><td>Runs every remaining business day of the week in one go.</td></tr>
+      <tr><td class="k">TAKE LEAVE</td><td class="m">1–30 days</td><td>You are away; the market is not. See chapter 09.</td></tr>
+    </table>
+  </div>
+
+  <div class="grid g2 mt12">
+    <div class="callout c-red"><div class="label red">What stops the clock</div>
+      <p style="font-size:10.5px;">Only <b>the quarterly review</b>. A risk warning doesn't pause the market, and you can still trade
+        to fix it, but skips, research and leave wait until you answer it. A new warning also halts a skip.</p></div>
+    <div class="callout c-blue"><div class="label blue">Everything else</div>
+      <p style="font-size:10.5px;">Daily reports, CEO check-ins, dialogues, the order pad and the large chart are just windows.
+        Close them when you like; prices keep moving behind them.</p></div>
+  </div>
+  <div class="foot"><span>TIME IS MONEY</span><span class="pg">05</span></div>
+</section>
+
+<!-- ============================================================ 6 · TRADING -->
+<section class="page" data-replace="6">
+  <div class="run"><span><span class="n">04</span> · EXECUTION</span><span>IB MODE FIELD MANUAL</span></div>
+  <div class="wm">04</div>
+  <div class="kicker"><div class="num">04</div><span>Execution</span></div>
+  <h1>Placing a trade</h1>
+  <p class="lede">Hover a stock in the watchlist and press <b>B</b> or <b>S</b>, or use Buy and Sell on any chart. The order
+    pad floats beside the market, so you can watch the price while you fill it in.</p>
+
+  <div style="display:grid; grid-template-columns: 272px 1fr; gap:22px; margin-top:12px;">
+    <div>
+      <img class="shot" src="assets/orderpad.jpg" alt="" />
+      <div class="cap"><b>The order pad.</b> A limit buy with a target and stop-loss attached. Size chips fill the
+        quantity; the summary shows value, charges and your weight after the fill.</div>
+    </div>
+    <div>
+      <h2>Four order types</h2>
+      <div class="card tcard">
+        <table class="t">
+          <tr><td class="k" style="width:74px;">Market</td><td>Fills now at the live price plus market impact. Market hours only.</td></tr>
+          <tr><td class="k">Limit</td><td>Buys at or below, or sells at or above, your price. A limit already through the market fills at once, never worse than your price.</td></tr>
+          <tr><td class="k">SL</td><td>Stop-limit. When the trigger trades it becomes a limit order at your price.</td></tr>
+          <tr><td class="k">SL-M</td><td>Stop-market. When the trigger trades it fills at market, with impact.</td></tr>
+        </table>
+      </div>
+      <ul class="dots mt12" style="font-size:10.5px;">
+        <li><b>Day</b> orders expire at the close; <b>GTC</b> orders wait until they fill or you cancel them.</li>
+        <li>Buy stops trigger <b>above</b> the price, sell stops <b>below</b>. Limit and trigger prices must be within 20% of the LTP.</li>
+        <li>Resting orders are checked against every minute's high and low, so a quick spike can fill you.</li>
+        <li>No short selling: you can only sell what you hold.</li>
+      </ul>
+      <div class="callout c-green mt12">
+        <div class="label green">Bracket: target + stop-loss</div>
+        <p style="font-size:10.5px;">Tick <b>Add target and stop-loss</b> on a buy. Once it fills, a GTC sell limit at the target
+          and a sell SL-M at the stop are placed. When one fills, the other is cancelled.</p>
+      </div>
+    </div>
+  </div>
+
+  <div style="display:grid; grid-template-columns: 1.15fr 1fr; gap:22px; margin-top:14px;">
+    <div>
+      <img class="shot" src="assets/chartmodal.jpg" alt="" />
+      <div class="cap"><b>The large chart</b> with market depth and this stock's working orders. The blue line is a resting limit buy.</div>
+    </div>
+    <div>
+      <h2>Trading from the chart</h2>
+      <p>Pick <b class="up">Buy at</b>, <b class="down">Sell at</b> or <b class="gold">Alert</b>, then click a price. Below the
+        market a buy becomes a limit and a sell a stop-loss; above it, a buy stop or a target. Drag an order or alert line to move it.</p>
+      <p>Every order you place shows up on the <b>Orders</b> page: open orders (modify or cancel), order history, the trade book,
+        alerts and block deals.</p>
+    </div>
+  </div>
+
+  <div class="card mt12" style="display:grid; grid-template-columns:repeat(4,1fr); padding:0;">
+    <div style="padding:11px 14px; border-right:1px solid var(--line);"><div class="label">Brokerage + exchange</div><div class="mono" style="color:var(--txt); margin-top:4px;">0.02% · min ₹20</div><p style="font-size:9.5px;">each side</p></div>
+    <div style="padding:11px 14px; border-right:1px solid var(--line);"><div class="label">Transaction tax</div><div class="mono" style="color:var(--txt); margin-top:4px;">0.1%</div><p style="font-size:9.5px;">sells only</p></div>
+    <div style="padding:11px 14px; border-right:1px solid var(--line);"><div class="label">Market impact</div><div class="mono orange" style="margin-top:4px;">≈ 0.8% × qty ÷ vol</div><p style="font-size:9.5px;">hourly volume; max 1.2%</p></div>
+    <div style="padding:11px 14px;"><div class="label">Round trip on ₹10 Cr</div><div class="mono gold" style="margin-top:4px;">≈ ₹1.4 L</div><p style="font-size:9.5px;">plus impact</p></div>
+  </div>
+  <div class="foot"><span>PLACING A TRADE</span><span class="pg">06</span></div>
+</section>
+
+<!-- ============================================================ 8 · RISK -->
+<section class="page" data-replace="8">
+  <div class="run"><span><span class="n">06</span> · FIRM POLICY · MEDIUM PROFILE</span><span>IB MODE FIELD MANUAL</span></div>
+  <div class="wm">06</div>
+  <div class="kicker"><div class="num">06</div><span>Firm policy · Medium profile</span></div>
+  <h1>Risk is part of <em>the score.</em></h1>
+  <p class="lede">Apex Capital has four hard lines. Cross one of the first three and the Chief Risk Officer sends a warning
+    you must answer. The market keeps moving and you can still trade, but you can't skip time, research or take leave
+    until you respond. Cross the fourth and the board ends your career on the spot.</p>
+
+  <div class="grid g4 mt20">
+    <div class="card stat" style="border-top:2px solid var(--orange);"><div class="label">Single stock</div><div class="v orange">15%</div><div style="height:6px;border-radius:3px;background:#1c2538;margin:6px 0;"><div style="width:20%;height:100%;border-radius:3px;background:var(--orange);"></div></div><p>value of any one position</p></div>
+    <div class="card stat" style="border-top:2px solid var(--orange);"><div class="label">Single sector</div><div class="v orange">40%</div><div style="height:6px;border-radius:3px;background:#1c2538;margin:6px 0;"><div style="width:45%;height:100%;border-radius:3px;background:var(--orange);"></div></div><p>all names in one sector</p></div>
+    <div class="card stat" style="border-top:2px solid var(--gold);"><div class="label">Drawdown · warning</div><div class="v gold">10%</div><div style="height:6px;border-radius:3px;background:#1c2538;margin:6px 0;"><div style="width:50%;height:100%;border-radius:3px;background:var(--gold);"></div></div><p>fall from peak; earns a formal CEO warning</p></div>
+    <div class="card stat" style="border-top:2px solid var(--down);"><div class="label">Termination line</div><div class="v down">20%</div><div style="height:6px;border-radius:3px;background:#1c2538;margin:6px 0;"><div style="width:100%;height:100%;border-radius:3px;background:var(--down);"></div></div><p>drawdown from peak; you're fired</p></div>
+  </div>
+
+  <div style="display:grid; grid-template-columns: 1fr 1.25fr; gap:22px; margin-top:22px;">
+    <div>
+      <img class="shot" src="assets/risk-warning.jpg" alt="" />
+      <div class="cap"><b>A risk warning.</b> The CRO shows the breach, the policy, his comment and a ready-made reduce plan.</div>
+    </div>
+    <div>
+      <h2>Three ways to answer</h2>
+      <div class="card" style="border-top:2px solid var(--blue); padding:11px 14px;"><h3 class="blue">Reduce exposure</h3><p style="font-size:10.5px;">Sells down to just inside policy (it also works in the 17:00 closing auction). Builds the Risk Officer's trust and earns a little reputation. Almost always the right call.</p></div>
+      <div class="card mt8" style="border-top:2px solid var(--gold); padding:11px 14px;"><h3 class="gold">Request exception</h3><p style="font-size:10.5px;">The Risk Officer decides. Odds rise with your reputation and his trust, and fall with the size of the breach and each exception already granted. If granted, it lasts <b>7 days</b>. Not available for drawdown.</p></div>
+      <div class="card mt8" style="border-top:2px solid #3a4560; padding:11px 14px;"><h3>Ignore</h3><p style="font-size:10.5px;"><b class="down">−3 reputation</b> now, a further daily cost for about a week, and it counts against you at review. Ignore more than one breach and you can't be promoted that quarter.</p></div>
+    </div>
+  </div>
+
+  <div class="grid g2 mt20">
+    <div class="callout"><div class="label gold">Compliance</div>
+      <p style="font-size:10.5px;">Buying more than <b>8% of the book</b> with no research or thesis on file in the past week draws a
+        documentation note. The first one is free; after that each one is a <b>strike</b> (at most one per stock per week).
+        More than two strikes blocks promotion.</p></div>
+    <div class="callout c-blue"><div class="label blue">Your risk score</div>
+      <p style="font-size:10.5px;">The portfolio badge blends stock concentration (25%), sector concentration (25%), drawdown (30%)
+        and volatility (20%), plus 10 points per open breach. <b>LOW</b> &lt; 30 · <b>MEDIUM</b> &lt; 55 · <b>HIGH</b> &lt; 75 ·
+        <b class="down">CRITICAL</b>. The CRO messages you <b>before</b> you hit a limit.</p></div>
+  </div>
+
+  <div class="card mt16">
+    <div class="label">Why "a notch inside" matters · worked example</div>
+    <div class="grid g3 mt8">
+      <div><div class="mono" style="font-size:20px; color:var(--txt);">14%</div><p style="font-size:10px;">A ₹14 Cr position in a ₹100 Cr book, under the 15% line.</p></div>
+      <div><div class="mono orange" style="font-size:20px;">+8.4%</div><p style="font-size:10px;">The stock rallies while the rest of the book is flat. That move alone is enough…</p></div>
+      <div><div class="mono down" style="font-size:20px;">15.0%</div><p style="font-size:10px;">…to push it over the line. Winners breach by themselves; size at 12% and you have room for a +29% run.</p></div>
+    </div>
+  </div>
+  <div class="foot"><span>RISK &amp; COMPLIANCE</span><span class="pg">08</span></div>
+</section>
+
+<!-- ============================================================ 17 · FIRST WEEK -->
+<section class="page" data-replace="17">
+  <div class="run"><span><span class="n">15</span> · OPENING MOVES</span><span>IB MODE FIELD MANUAL</span></div>
+  <div class="wm">15</div>
+  <div class="kicker"><div class="num">15</div><span>Opening moves</span></div>
+  <h1>Your first week, <em>day by day.</em></h1>
+  <p class="lede">A safe, balanced opening that gets you invested, keeps Compliance happy and leaves room for
+    opportunities. Adapt it to what the news gives you.</p>
+  <div id="days" class="mt16"></div>
+
+  <div style="display:grid; grid-template-columns: 1fr 1fr; gap:22px; margin-top:20px;">
+    <div>
+      <h2>A sample balanced book</h2>
+      <div class="card tcard">
+        <table class="t">
+          <tr><th>Sector</th><th>Example names</th><th style="text-align:right;">Weight</th></tr>
+          <tr><td class="k">Banking · Finance</td><td>GMBK, SHRF</td><td class="m" style="text-align:right;">20%</td></tr>
+          <tr><td class="k">Technology</td><td>AKSH, TRGM</td><td class="m" style="text-align:right;">18%</td></tr>
+          <tr><td class="k">FMCG</td><td>KESR, NITY</td><td class="m" style="text-align:right;">14%</td></tr>
+          <tr><td class="k">Healthcare</td><td>DHAN, AROG</td><td class="m" style="text-align:right;">12%</td></tr>
+          <tr><td class="k">Auto · Infra · Defence</td><td>RATH, VJRA, GRDA</td><td class="m" style="text-align:right;">20%</td></tr>
+          <tr><td class="k">Cash</td><td>for block deals and dips</td><td class="m gold" style="text-align:right;">16%</td></tr>
+        </table>
+      </div>
+      <div class="cap">An illustration of diversification, not a recommendation: the hidden fair values differ every career.</div>
+    </div>
+    <div>
+      <h2>A daily routine</h2>
+      <ul class="dots" style="font-size:10.5px;">
+        <li><b>09:00</b> Read the overnight gap, the inbox and anything tagged HOLDING.</li>
+        <li><b>Morning</b> Start one research job. Place limit orders at the prices you want instead of chasing the tape.</li>
+        <li><b>Midday</b> Let it run at 2×, or skip to the next hour; deal with block offers and results.</li>
+        <li><b>Afternoon</b> Check weights and open orders; reduce anything near a limit.</li>
+        <li><b>17:00</b> Read the daily report. Day orders expire, GTC orders carry over. Then the next trading day.</li>
+      </ul>
+      <div class="callout c-green mt12">
+        <div class="label green">Save before a big bet</div>
+        <p style="font-size:10.5px;">Use the save icon in the top bar for a named save before a risky trade, so you can load it
+          later and try the other path.</p>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>YOUR FIRST WEEK</span><span class="pg">17</span></div>
+  <script>
+    const days = [
+      ['DAY 1 · MON', '≈ 30%', 'Read, then build the core', 'Read the inbox: the CRO\'s policy note, Dr. Krishnan\'s macro brief, Meera\'s welcome. Look at the calendar for the next two weeks. Buy 4–5 starter positions of 5–7% each in different sectors, favouring low-volatility names (FMCG, Healthcare, a large bank).'],
+      ['DAY 2 · TUE', '≈ 50%', 'Research your two biggest ideas', 'Run a deep dive on the two stocks you\'d most like to hold at 10%+ and record a thesis for each. If the fair value backs you up, top them up to 9–11%, ideally with limit orders on a dip. Use quick looks to screen two or three more names.'],
+      ['DAY 3 · WED', '≈ 65%', 'Act on Meera\'s weekly idea', 'Her Wednesday idea is a good starting point. Add 2–3 more positions from it and your quick looks. Check your sector weights: nothing above 30% yet.'],
+      ['DAY 4 · THU', '≈ 75%', 'Watch for a block deal', 'By now you\'ve probably seen one. If the discount is under 5%, the window is 3 hours and nothing is on the calendar, research it, then take it. Otherwise let it go.'],
+      ['DAY 5 · FRI', '80–90%', 'Tidy up before the weekend', 'Trim anything above 13%, cut any position that\'s down more than 8% without a thesis, and keep 10–20% cash. Put a stop-loss under your biggest holding, then skip to the next trading day and read Monday\'s weekend report.'],
+    ]
+    document.getElementById('days').innerHTML = days.map(([d, inv, t, body]) => `
+      <div class="card" style="display:grid;grid-template-columns:96px 1fr;gap:14px;padding:11px 16px;margin-bottom:8px;">
+        <div class="mono" style="font-size:8.5px;letter-spacing:.14em;color:var(--mute);line-height:1.7;">${d}<br/><span style="font-size:10px;color:var(--dim);letter-spacing:0;">${inv}</span><br/><span style="letter-spacing:.05em;">invested</span></div>
+        <div><h3>${t}</h3><p style="font-size:10px;">${body}</p></div>
+      </div>`).join('')
+  </script>
+</section>
+
+<!-- ============================================================ 20 · QUICK REFERENCE -->
+<section class="page" data-replace="20">
+  <div class="run"><span><span class="n">APPENDIX C</span> · KEEP THIS HANDY</span><span>IB MODE FIELD MANUAL</span></div>
+  <div class="wm">C</div>
+  <div class="kicker"><div class="num">C</div><span>Keep this handy</span></div>
+  <h1>Quick reference</h1>
+
+  <div style="display:grid; grid-template-columns: 1fr 1fr; gap:22px; margin-top:8px;">
+    <div>
+      <h2>Start the game</h2>
+      <div class="card mono" style="font-size:9.5px; line-height:1.75; color:var(--txt); white-space:pre; padding:12px 14px;"><span style="color:var(--mute);"># Play online: sign in with Google or email</span>
+<span class="gold">fin-sim-investments.vercel.app</span>
+
+<span style="color:var(--mute);"># Run it yourself · Docker + PostgreSQL</span>
+docker compose up --build -d
+<span style="color:var(--mute);"># open http://localhost:5173</span>
+
+<span style="color:var(--mute);"># Or without Docker (SQLite)</span>
+cd backend &amp;&amp; .venv/Scripts/activate
+uvicorn app.main:app --port 8000
+cd frontend &amp;&amp; npm run dev</div>
+      <p class="mt8" style="font-size:10px;">Your career saves to your account after every action, so you can continue on any device.
+        Use the save icon for named saves and the gear icon for settings, the theme and restarting.</p>
+    </div>
+    <div>
+      <h2>Numbers to remember</h2>
+      <div class="card tcard">
+        <table class="t">
+          <tr><td class="m">09:00–17:00</td><td>Market hours, Mon–Fri</td></tr>
+          <tr><td class="m">15 s · 2 h</td><td>A game minute · a session, at 1×</td></tr>
+          <tr><td class="m">15% · 40%</td><td>Single-stock and sector limits</td></tr>
+          <tr><td class="m">10% · 20%</td><td>Drawdown warning · termination</td></tr>
+          <tr><td class="m">8% of NAV</td><td>Above this, document with research</td></tr>
+          <tr><td class="m">0.02% · 0.1%</td><td>Fees · tax on sells</td></tr>
+          <tr><td class="m">±20%</td><td>Limit and trigger range around the LTP</td></tr>
+          <tr><td class="m">1 h · 3 h</td><td>Quick look · deep dive</td></tr>
+          <tr><td class="m">2.5–6%</td><td>Block deal discount (&gt;5% = informed)</td></tr>
+          <tr><td class="m">7 days</td><td>Life of a granted exception</td></tr>
+          <tr><td class="m">60 days</td><td>Paid leave per career year</td></tr>
+          <tr><td class="m">55 · 20</td><td>Reputation to promote · to survive</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <h2 class="mt20">Simulated tickers</h2>
+  <div class="card tcard">
+    <table class="t">
+      <tr><td class="k" style="width:150px;">BHARAT 50</td><td>Broad benchmark of all 20 listed companies; your review is measured against it</td></tr>
+      <tr><td class="k">DALAL 30</td><td>The 12 largest companies by market cap</td></tr>
+      <tr><td class="k">BHARAT BANK</td><td>Banking and finance names</td></tr>
+      <tr><td class="k">BHARAT VOL</td><td>Fear gauge (starts near 14.5); spikes when the market falls</td></tr>
+      <tr><td class="k">US TECH 100 · US 500</td><td>Global markets that trade overnight and drive the morning gap</td></tr>
+      <tr><td class="k">USD/INR · GOLD</td><td>Currency and safe-haven signals</td></tr>
+    </table>
+  </div>
+
+  <h2 class="mt20">Every page in the terminal</h2>
+  <div class="grid" style="grid-template-columns:repeat(5,1fr); gap:8px;" id="pages"></div>
+  <div class="foot"><span>APPENDIX C · QUICK REFERENCE</span><span class="pg">20</span></div>
+  <script>
+    const pages = [
+      ['Dashboard', 'Chart, portfolio, positions, orders, news.'],
+      ['Markets', 'All 20 stocks with live moves.'],
+      ['Chart', 'Full chart, depth, fundamentals, research.'],
+      ['Orders', 'Open orders, history, trades, alerts, blocks.'],
+      ['Portfolio', 'Positions, weights, sector mix.'],
+      ['Research', 'Reports, fair values, theses.'],
+      ['News', 'Newswire, events, full calendar.'],
+      ['Team', 'Nine characters and your inbox.'],
+      ['Career', 'Promotion checklist, ladder.'],
+      ['Performance', 'Equity curve vs benchmark.'],
+    ]
+    document.getElementById('pages').innerHTML = pages.map(([t, d]) => `
+      <div class="card" style="padding:9px 11px;"><h3 style="font-size:12px;">${t}</h3><p style="font-size:9.5px;line-height:1.4;">${d}</p></div>`).join('')
+  </script>
+</section>
+
+<!-- ============================================================ 21 · GLOSSARY -->
+<section class="page" data-replace="21" style="background:
+  radial-gradient(600px 380px at 50% 100%, rgba(233,185,73,.10), transparent 70%), var(--bg);">
+  <div class="run"><span><span class="n">APPENDIX D</span> · GLOSSARY</span><span>IB MODE FIELD MANUAL</span></div>
+  <div class="kicker"><div class="num">D</div><span>Appendix</span></div>
+  <h1>Glossary</h1>
+  <div class="card tcard">
+    <table class="t" id="gloss"></table>
+  </div>
+  <div style="position:absolute; left:56px; right:56px; bottom:84px; text-align:center;">
+    <img src="assets/ceo.png" alt="" style="width:40px; height:40px; border-radius:50%; border:1.5px solid var(--gold);" />
+    <div style="font:600 16px/1.4 var(--display); color:var(--txt); margin-top:10px;">"Welcome to Apex Capital. Your first assignment is simple.<br/><span class="gold">Beat the quarterly target."</span></div>
+    <div style="font-size:10px; color:var(--dim); margin-top:6px;">Vikram Sethi, Chief Executive Officer</div>
+    <div style="border-top:1px solid var(--line); margin-top:16px; padding-top:12px; font-size:9px; color:var(--mute); line-height:1.5;">
+      Investment Banker Mode is a simulation game. All companies, indices, people and events are fictional; resemblance to
+      real entities is coincidental. Nothing here is market data or financial advice. Screenshots are from live game sessions.
+    </div>
+  </div>
+  <div class="foot"><span>IB MODE FIELD MANUAL</span><span class="pg">21</span></div>
+  <script>
+    const gloss = [
+      ['Alert', 'A price level on a stock or index; the bell tells you when it trades there.'],
+      ['Alpha', 'Your return minus the BHARAT 50 return over the same period.'],
+      ['Block deal', 'A large, discounted, time-limited offer of shares from a single seller.'],
+      ['Bracket', 'A target and a stop-loss attached to a buy; when one fills the other is cancelled.'],
+      ['Breach', 'A position, sector or drawdown beyond firm policy. Triggers a risk warning.'],
+      ['Consensus', 'What the market expects from a data release. Prices react to the surprise against it.'],
+      ['Day / GTC', 'Order validity: Day orders expire at the close; good-till-cancelled orders carry over.'],
+      ['Drawdown', 'The percentage fall of NAV from its highest point this quarter.'],
+      ['Exception', 'Seven days of permission from the CRO to stay outside a stock or sector limit.'],
+      ['Fair value', 'The hidden "true" price each stock drifts toward. Research estimates it.'],
+      ['Impact', 'How much your own order moves the price against you.'],
+      ['Limit order', 'An order that fills only at your price or better.'],
+      ['Market depth', 'The five best bids and offers waiting on each side of a stock.'],
+      ['NAV', 'Net asset value: your cash plus the market value of every holding.'],
+      ['Red flag', 'A hidden problem a deep dive can uncover before it becomes news.'],
+      ['Regime', 'The hidden market phase: bull, stable, volatile, bear or crisis.'],
+      ['Reputation', 'Your 0–100 standing with the board. Drifts with alpha and conduct.'],
+      ['Stop (SL / SL-M)', 'An order that wakes up when its trigger price trades: as a limit (SL) or at market (SL-M).'],
+      ['Strike', 'A compliance mark for an undocumented buy above 8% of the book.'],
+      ['Thesis', 'Your written bullish, bearish or neutral call on a stock, scored at review.'],
+    ]
+    document.getElementById('gloss').innerHTML = gloss.map(([k, v]) => `<tr><td class="k" style="width:120px;padding:5px 12px;">${k}</td><td style="padding:5px 12px;">${v}</td></tr>`).join('')
+  </script>
+</section>
+
+</body>
+</html>

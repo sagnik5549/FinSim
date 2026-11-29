@@ -81,3 +81,6 @@ docker-compose.override.yml
 # =========================
 backend/data/
 backend/app/ml/training/data/
+
+# Field manual build preview
+docs/manual/preview.pdf
